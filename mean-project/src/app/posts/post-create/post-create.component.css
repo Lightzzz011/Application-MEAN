@@ -1,0 +1,21 @@
+/* mat-card {
+  width: 80%;
+  margin: auto;
+} */
+
+
+mat-form-field, textarea{
+  width: 100%
+}
+
+
+button {
+  margin: 1rem;
+  float: right;
+}
+
+
+mat-spinner {
+  margin: auto;
+
+}
