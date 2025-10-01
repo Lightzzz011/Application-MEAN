@@ -1,0 +1,258 @@
+Node: 
+JS runtime that runs on the server
+
+You can execute JS code with some extra features and missing features
+compared to the browser JS version 
+
+ng serve
+gives us a development server
+
+
+REST API is a stateluss backend
+
+It doesn't care about which client connected to it
+
+All REST API does is:
+it exposes a couple of different URLs, so called paths,
+to which you can send request, 
+and depending on which path you send a request, something different will happen
+
+We got our RESTful server,
+
+and then we got different paths
+
+/users, /posts, /products.
+
+So you could send a request to yourdomain/users.
+You could send a request to yourdomain.com/posts.
+You could send a request to yourdomain.com/products.
+And depending on to which path you sent the request,
+something different will happen
+and you will get a different response.
+
+But this of course makes your API fully transparent and predictable.
+
+And you can do different things with it.
+We create the API on our own,
+so we got full control what we wanna support, what we wanna offer.
+
+
+
+
+HTTP verb used for request: GET, POST, DELETE, PATCH, PUT.
+
+
+And for the different paths,
+you might be supporting different verbs.
+
+You don't have to support all verbs for every path.
+For some paths, you only wanna allow GET requests.
+For some paths, you maybe only wanna allow POST requests.
+And with this you can send such a AJAX request through Angular's HTTP client.
+
+For example, send a POST request to yourdomain.com/users,
+and this would probably be adding a new user to your backend database.
+
+But what exactly happens, is controlled with your service side code
+that runs for this path.
+
+
+In the end, you will get back a response
+which you can then use in your client side application.
+
+
+
+we communicate with JSON data,
+not with HTML data, not with XML data.
+JSON is a data format which looks very much like JavaScript Objects,
+understandable and machine readable
+and which allows us to exchange data.
+
+
+
+
+
+
+For Node.js 
+you create a server with Node.js too
+
+
+
+
+
+
+
+
+---------------------------------------------------------------
+        CORS
+
+    cross origin resource sharing 
+
+    we have seperated server and client 
+                        3000     4200
+
+    We want to expose our server API to all possible clients
+    and natrually, they will not run on our server
+
+    --> we need to disable the default mechanism 
+
+    --> Set the right headers on the server side response --> in the backend app.js, add one additional middleware
+
+
+
+
+-----------------------------------------------------------------
+
+body-parser will parse incoming request bodies, extract the request data(a stream of data),
+and convert to a data object that we can use, then readds it on a special property to the request object
+
+
+
+
+
+-----------------------------------------------------------------
+    Mongo DB
+
+    NoSQL database --> store "Documents" in "Collections"
+    (instead of "Records" in "Tables" as in SQL)
+
+    No Data Schema or Relations
+
+-----------------------------------------------------------------
+    Comparing NoSQL vs SQL:
+
+    NoSQL:
+        No Data Schema
+        less focus on relations 
+        independent document 
+        fast query -- less relations so no complex query
+        no joints
+        Great for: Logs, Orders, Chat Messages
+
+
+    SQL: 
+        strict Data Schema
+        relations are a core feature 
+        Records are related
+        Great for: Shopping Carts, Contacts, Networks
+
+
+
+-----------------------------------------------------------------
+
+        mongoose --> 
+        connect with MongoDB server, interact with it, store and fetch data(posts)
+
+    a third party package which builds up on the official MongoDB driver
+    it make accessing MongoDB much easier and convenient
+
+    mongoose does something that MongoDB does not really use --> schema
+
+
+
+-----------------------------------------------------------------
+
+    client-side vs server-side routing
+
+
+Routes in Angular app defined in the app routing module
+vs
+Routes on the backend in app.js file 
+
+They are not connected, they run on different servers
+
+They do different things
+
+
+client-side routing:
+    The Angular router is just a tool that is able to parse the URL of our app, 
+    and then render different things onto the screen through JavaScript
+    -- It is not loading different HTML pages (we only have one HTML pages, the index HTML page),
+    but it's rerendering the content of that page for the different URL we are visiting
+    -->
+    These routes in angular router are only known by Angular (client-side) 
+    which is a JavaScript driven application running in the browser
+    --> This means the server/backend doesn't know these routes
+    
+    ** read url, rerendering the page **
+
+
+
+server-side routing:
+    handling incoming requests, send back something different
+
+    ** exchange data ** 
+
+
+
+
+
+**** 
+If we host our Angular app on the same server as node app
+--> You much not use routes defined in Angular(eg. /create) in backend too
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
